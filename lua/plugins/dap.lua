@@ -19,11 +19,27 @@ require("dap-go").setup({
   dap_executable = "dlv",
 })
 
+dap.adapters.lldb = {
+  type = "executable",
+  command = "lldb-dap",
+  name = "lldb"
+}
+
+dap.configurations.rust = {
+  {
+    name = "Debug executable",
+    type = "lldb",
+    request = "launch",
+    program = function() return vim.fn.input("Path: ", "target/debug/", "file") end,
+    cwd = "${workspaceFolder}",
+  }
+}
+
 -- Keymaps for debugging
 vim.keymap.set("n", "<Leader>db", dap.toggle_breakpoint, { desc = "Toggle breakpoint" })
-vim.keymap.set("n", "<Leader>dc", dap.continue,          { desc = "Continue / start debugger" })
-vim.keymap.set("n", "<Leader>do", dap.step_over,          { desc = "Step over" })
-vim.keymap.set("n", "<Leader>di", dap.step_into,          { desc = "Step into" })
-vim.keymap.set("n", "<Leader>dO", dap.step_out,           { desc = "Step out" })
-vim.keymap.set("n", "<Leader>dr", dap.repl.toggle,        { desc = "Toggle REPL" })
-vim.keymap.set("n", "<Leader>dl", dap.run_last,           { desc = "Run last debug session" })
+vim.keymap.set("n", "<Leader>dc", dap.continue, { desc = "Continue / start debugger" })
+vim.keymap.set("n", "<Leader>do", dap.step_over, { desc = "Step over" })
+vim.keymap.set("n", "<Leader>di", dap.step_into, { desc = "Step into" })
+vim.keymap.set("n", "<Leader>dO", dap.step_out, { desc = "Step out" })
+vim.keymap.set("n", "<Leader>dr", dap.repl.toggle, { desc = "Toggle REPL" })
+vim.keymap.set("n", "<Leader>dl", dap.run_last, { desc = "Run last debug session" })

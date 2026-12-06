@@ -8,6 +8,7 @@ require("conform").setup({
     go   = { "gofumpt", "goimports" },
     toml = { "taplo" },
     qml  = { "qmlformat" },
+    rust = { "rustfmt" },
   },
 
   formatters = {
