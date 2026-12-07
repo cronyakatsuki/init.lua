@@ -29,7 +29,8 @@ local server_configs = {
   go = "gopls",    -- lsp/go.lua  -> gopls settings
   nixd = "nixd",
   qmlls = "qmlls", -- lsp/qmlls.lua -> qmlls via qmlls6
-  rust_analyzer = "rust_analyzer",
+  -- rust_analyzer is NOT here: rustaceanvim owns the rust-analyzer client
+  -- (see lua/plugins/rustaceanvim.lua)
 }
 for mod, server in pairs(server_configs) do
   local ok, settings = pcall(require, "lsp." .. mod)
@@ -53,7 +54,7 @@ vim.lsp.enable({
   "just",
   "taplo",
   "qmlls",
-  "rust_analyzer",
+  -- rust_analyzer handled by rustaceanvim, not vim.lsp.enable
 })
 
 -- Only activate lazydev.nvim when editing Lua files
