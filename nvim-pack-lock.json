@@ -93,14 +93,12 @@
       "src": "https://github.com/JoosepAlviste/nvim-ts-context-commentstring"
     },
     "org-roam.nvim": {
-      "rev": "34d1d113cd139ea903125305310be3d7c1067484",
-      "src": "https://github.com/chipsenkbeil/org-roam.nvim",
-      "version": "'0.2.0'"
+      "rev": "aa41b86138d337c485b6cdcffa4b45a61d23edf1",
+      "src": "https://github.com/chipsenkbeil/org-roam.nvim"
     },
     "orgmode": {
-      "rev": "4da28a06d7a8b2563f1308c4550604f36e3c299f",
-      "src": "https://github.com/nvim-orgmode/orgmode",
-      "version": "'0.7.0'"
+      "rev": "65eed3046dd599f20392bc8b1ec87e98f2eb492c",
+      "src": "https://github.com/nvim-orgmode/orgmode"
     },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
@@ -113,6 +111,11 @@
     "render-markdown.nvim": {
       "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
+    },
+    "rustaceanvim": {
+      "rev": "b7ca983c6ec88c94cf25e5deaad96df9a68b9a98",
+      "src": "https://github.com/mrcjkb/rustaceanvim",
+      "version": "9.0.0 - 10.0.0"
     },
     "telescope-fzf-native.nvim": {
       "rev": "b25b749b9db64d375d782094e2b9dce53ad53a40",
