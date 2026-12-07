@@ -74,3 +74,24 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
   end,
 })
+
+-- ── LSP keymaps ─────────────────────────────────────────────────
+-- Bare g-keys (additive to built-in gr* defaults)
+vim.keymap.set("n", "gd", vim.lsp.buf.definition,  { desc = "Go to definition" })
+vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
+
+-- <leader>l* mirrors of the gr family (mnemonic suffixes)
+vim.keymap.set("n", "<leader>lca", vim.lsp.buf.code_action,     { desc = "Code action" })
+vim.keymap.set("n", "<leader>lrr", vim.lsp.buf.rename,          { desc = "Rename" })
+vim.keymap.set("n", "<leader>lr",  vim.lsp.buf.references,      { desc = "References" })
+vim.keymap.set("n", "<leader>li",  vim.lsp.buf.implementation,  { desc = "Implementation" })
+vim.keymap.set("n", "<leader>lt",  vim.lsp.buf.type_definition, { desc = "Type definition" })
+vim.keymap.set("n", "<leader>ld",  vim.lsp.buf.declaration,     { desc = "Declaration" })
+vim.keymap.set("n", "<leader>lx",  vim.lsp.codelens.run,        { desc = "Run codelens" })
+
+-- Inlay hints toggle (rust auto-enables on LspAttach, see above)
+vim.keymap.set("n", "<leader>lh", function()
+  local on = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+  vim.lsp.inlay_hint.enable(not on, { bufnr = 0 })
+  vim.notify("Inlay hints " .. (on and "off" or "on"))
+end, { desc = "Toggle inlay hints" })
