@@ -1,6 +1,7 @@
 require("plugins.colorscheme")
 require("plugins.treesitter")
 require("plugins.lsp")
+require("plugins.rustaceanvim")
 require("plugins.mini")
 require("plugins.blink")
 require("plugins.telescope")
