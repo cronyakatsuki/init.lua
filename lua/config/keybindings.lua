@@ -6,8 +6,10 @@ vim.g.maplocalleader = ";"
 vim.keymap.set("n", "<Leader> ", ":update<CR> :source<CR>", { desc = "Source current lua file" })
 
 -- easy copy/cut/paste from system clipboard
+-- NOTE: <leader>d is the Debug group (db/dc/...); cut lives on <leader>D so
+-- the which-key "Debug" label isn't ambiguous and <leader>d* doesn't lag
 vim.keymap.set({ "n", "v", "x" }, "<Leader>y", '"+y', { desc = "Yank to system clipboard" })
-vim.keymap.set({ "n", "v", "x" }, "<Leader>d", '"+d', { desc = "Cut to system clipboard" })
+vim.keymap.set({ "n", "v", "x" }, "<Leader>D", '"+d', { desc = "Cut to system clipboard" })
 vim.keymap.set({ "n", "v", "x" }, "<Leader>p", '"+p', { desc = "Paste from system clipboard" })
 
 -- better indenting in visual mode
