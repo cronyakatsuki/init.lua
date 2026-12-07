@@ -149,6 +149,10 @@
       "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
+    "tiny-inline-diagnostic.nvim": {
+      "rev": "6e8ced487784ddc1e2dabf58a379b3d84b333b16",
+      "src": "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
+    },
     "trouble.nvim": {
       "rev": "bd67efe408d4816e25e8491cc5ad4088e708a69a",
       "src": "https://github.com/folke/trouble.nvim"
