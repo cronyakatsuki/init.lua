@@ -1,7 +1,4 @@
--- playthrough.nvim helper: list/jump to playthrough files + auto-target for capture.
--- Used by the 'l' capture template target:
---   target = "%(return require('playthrough').capture_target())"
--- and by the <leader>op keymap (list & jump).
+-- playthrough.nvim: list/jump to playthrough files + capture_target() for the 'l' template and <leader>op
 
 local M = {}
 
@@ -32,10 +29,7 @@ M._prompt = function(prompt)
   return vim.fn.input(prompt)
 end
 
--- Resolve the capture target for the 'l' template:
---   1. the playthrough file you're currently editing
---   2. the last playthrough picked via <leader>op
---   3. prompt for a file (create it if it doesn't exist)
+-- capture target: current playthrough file, else last picked via <leader>op, else prompt (creates)
 M.capture_target = function()
   local cur = M.current_file()
   if cur then

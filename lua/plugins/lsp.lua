@@ -70,6 +70,7 @@ vim.lsp.enable({
   "just",
   "taplo",
   "qmlls",
+  "ts_ls",
   -- rust_analyzer handled by rustaceanvim, not vim.lsp.enable
 })
 
